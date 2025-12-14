@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Knox Liao｜Mechanical Design Engineer</title>
+    <meta name="description" content="Ethan Chen — Mechanical Design Engineer. 6+ years experience in mechanical design, automation equipment, and product development." />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ethan Chen｜Mechanical Design Engineer" />
+    <meta property="og:description" content="Mechanical design, automation equipment, DFM/DFA, fixture design, validation, and mass production." />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind config -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei"],
+            },
+            colors: {
+              brand: "#0ea5e9",
+              accent: "#06b6d4",
+              success: "#10b981",
+              warning: "#8b5cf6",
+              danger: "#ef4444",
+              ink: "#0f172a",
+              "ink-light": "#1e293b",
+              card: "#0f172a",
+              "card-light": "#f0f9ff",
+            },
+            boxShadow: {
+              soft: "0 10px 30px -12px rgba(15,172,250,.1)",
+              glow: "0 0 20px -5px rgba(14, 165, 233, 0.2)",
+            },
+            backgroundImage: {
+              gradient: "linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%)",
+              "gradient-accent": "linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6.x -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/brands.min.css" />
+
+    <style>
+      html { scroll-behavior: smooth; font-size: 16px; }
+      body { font-size: 1.2em; margin: 0; padding: 0; }
+      /* Font Awesome 圖示顯示確保 */
+      i[class*="fa-"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .accent:after {
+        content:""; display:block; width:72px; height:3px; margin-top:.6rem;
+        background:linear-gradient(90deg, #0ea5e9, #06b6d4); border-radius:999px;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.1);
+      }
+      #themeToggle {
+        position: relative;
+        width: auto;
+        min-width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        border: 2px solid currentColor;
+        font-size: 1.25rem;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: transparent;
+        color: inherit;
+      }
+      #themeToggle:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        transform: scale(1.05);
+      }
+      .dark #themeToggle:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      #themeToggle .sun-icon, 
+      #themeToggle .moon-icon {
+        position: absolute;
+        width: 1.25rem;
+        height: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      #themeToggle .sun-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+        color: #8b5cf6;
+      }
+      #themeToggle .moon-icon {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0.5);
+        color: #cbd5e1;
+      }
+      .dark #themeToggle .sun-icon {
+        opacity: 0;
+        transform: rotate(180deg) scale(0.5);
+      }
+      .dark #themeToggle .moon-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+        color: #c7d2fe;
+      }
+      /* Avatar image: ensure no extra whitespace and cover crop */
+      .avatar { display: block; width: 4rem; height: 4rem; object-fit: cover; border-radius: 9999px; }
+      @media print {
+        .no-print { display:none !important; }
+        .page { box-shadow:none !important; margin:0 !important; }
+        a[href]:after { content:" (" attr(href) ")"; font-size:10px; }
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans">
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/60 dark:border-slate-800/60">
+      <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold gradient-text text-2xl md:hidden">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 text-base text-slate-600 dark:text-slate-300">
+          <a href="#about" class="hover:text-brand transition-colors duration-200">關於</a>
+          <a href="#stats" class="hover:text-brand transition-colors duration-200">概況</a>
+          <a href="#experience" class="hover:text-brand transition-colors duration-200">經歷</a>
+          <a href="#projects" class="hover:text-brand transition-colors duration-200">專案</a>
+          <a href="#skills" class="hover:text-brand transition-colors duration-200">專長</a>
+          <a href="#education" class="hover:text-brand transition-colors duration-200">學歷</a>
+          <a href="#certs" class="hover:text-brand transition-colors duration-200">證照</a>
+        </nav>
+        <div class="flex items-center gap-2 no-print">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors duration-200">
+            <i class="fa-solid fa-paper-plane text-brand"></i><span>聯絡我</span>
+          </a>
+          <button onclick="window.print()" class="inline-flex items-center gap-2 rounded-lg bg-brand text-white px-3 py-2 text-base font-medium hover:shadow-glow transition-all duration-200">
+            <i class="fa-solid fa-print"></i><span class="hidden sm:inline">列印</span>
+          </button>
+          <button id="themeToggle" class="border-slate-300 dark:border-slate-700">
+            <i class="fa-solid fa-sun sun-icon"></i>
+            <i class="fa-solid fa-moon moon-icon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero / About -->
+    <section id="about" class="page mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr,320px] gap-8 items-start">
+        <div>
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight gradient-text">廖 柏愷<br />Knox Liao</h1>
+          <p class="mt-3 text-lg md:text-xl text-slate-600 dark:text-slate-300 font-semibold">
+            <span class="inline-flex items-center gap-2">
+              <i class="fa-solid fa-gear text-brand"></i>
+              機構工程師 · Mechanical Design Engineer
+            </span>
+          </p>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300 max-w-2xl">
+            <li class="flex items-start gap-3">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand mt-2 flex-shrink-0"></span>
+              <span>擁有電子工程專業背景，近年專注於機構工程設計與應用</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand mt-2 flex-shrink-0"></span>
+              <span>3 年機構工程師資歷，負責自動化設備與精密機構的設計與開發</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand mt-2 flex-shrink-0"></span>
+              <span>具備紮實的電路理論基礎與實驗設計能力，能進行跨領域設計整合</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand mt-2 flex-shrink-0"></span>
+              <span>擅長機械結構優化、DFM/DFA 設計與生產問題分析</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand mt-2 flex-shrink-0"></span>
+              <span>曾任教育工作者，具備良好的溝通表達與學習能力</span>
+            </li>
+          </ul>
+          <div class="mt-6 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-300">
+            <a href="tel:+8869xxxxxxxx" class="inline-flex items-center gap-2 hover:text-brand transition-colors duration-200">
+              <i class="fa-solid fa-phone text-accent"></i>+886-9xx-xxx-xxx
+            </a>
+            <a href="mailto:ethan.me.design@example.com" class="inline-flex items-center gap-2 hover:text-brand transition-colors duration-200">
+              <i class="fa-solid fa-envelope text-brand"></i>ethan.me.design@example.com
+            </a>
+            <span class="inline-flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-success"></i>台灣 · 台中市
+            </span>
+          </div>
+        </div>
+
+        <aside class="rounded-2xl border-2 border-brand/20 bg-gradient-to-br from-brand/5 to-accent/5 dark:from-brand/10 dark:to-accent/10 p-6 shadow-soft card-hover">
+          <div class="flex items-center gap-4 mb-6">
+            <img src="photo.png" alt="Knox Liao" class="avatar h-16 w-16" />
+            <div>
+              <div class="text-xs uppercase tracking-widest font-bold text-brand">即戰力 · Highlights</div>
+            </div>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-success mt-1 flex-shrink-0"></i>
+              <span>機構設計、CAD 繪圖與製造設計</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-success mt-1 flex-shrink-0"></i>
+              <span>DFM/DFA 分析與可製造性最佳化</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-success mt-1 flex-shrink-0"></i>
+              <span>電路基礎與微控制器應用知識</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-success mt-1 flex-shrink-0"></i>
+              <span>跨部門溝通與專案協調能力</span>
+            </li>
+          </ul>
+          <hr class="my-5 border-slate-200 dark:border-slate-700" />
+          <div class="text-sm text-slate-600 dark:text-slate-300">
+            <div class="font-semibold text-slate-900 dark:text-slate-100">求職偏好</div>
+            <div class="mt-2 space-y-1 text-xs">
+              <div><span class="font-medium">職稱：</span>機構工程師 / Mechanical Design Engineer</div>
+              <div><span class="font-medium">產業：</span>自動化設備、精密機構、半導體設備優先</div>
+              <div><span class="font-medium">到職：</span>1–2 個月內</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section id="stats" class="mx-auto max-w-6xl px-4 py-8">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 text-center shadow-soft card-hover hover:border-brand/50">
+          <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-brand/10 mb-3 mx-auto">
+            <i class="fa-solid fa-flask text-brand text-lg"></i>
+          </div>
+          <div class="text-3xl font-extrabold gradient-text">2+</div>
+          <div class="text-sm text-slate-500 dark:text-slate-300 mt-2 font-medium">年機構設計經驗</div>
+        </div>
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 text-center shadow-soft card-hover hover:border-accent/50">
+          <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-accent/10 mb-3 mx-auto">
+            <i class="fa-solid fa-gears text-accent text-lg"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-accent">10+</div>
+          <div class="text-sm text-slate-500 dark:text-slate-300 mt-2 font-medium">自動化設備 / 治具</div>
+        </div>
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 text-center shadow-soft card-hover hover:border-success/50">
+          <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-success/10 mb-3 mx-auto">
+            <i class="fa-solid fa-chart-line text-success text-lg"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-success">98%</div>
+          <div class="text-sm text-slate-500 dark:text-slate-300 mt-2 font-medium">設備良率目標</div>
+        </div>
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 text-center shadow-soft card-hover hover:border-warning/50">
+          <div class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-warning/10 mb-3 mx-auto">
+            <i class="fa-solid fa-coins text-warning text-lg"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-warning">20%</div>
+          <div class="text-sm text-slate-500 dark:text-slate-300 mt-2 font-medium">成本降低紀錄</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold accent">
+        <i class="fa-solid fa-briefcase text-brand mr-3"></i>專業經歷
+      </h2>
+      <ol class="mt-8 relative border-s-2 border-brand/30 ms-3">
+        <!-- Job 1 -->
+        <li class="ms-8 pb-8">
+          <span class="absolute -start-4 mt-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-gradient text-white shadow-lg">
+            <i class="fa-solid fa-industry text-lg"></i>
+          </span>
+          <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-xl text-ink dark:text-slate-100">機構工程師</h3>
+              <span class="text-sm font-medium px-3 py-1 rounded-full bg-brand/10 text-brand">
+                <i class="fa-solid fa-calendar mr-1"></i>2023/03 – 迄今
+              </span>
+            </div>
+            <p class="text-base font-semibold text-brand mb-1">精密機械製造公司</p>
+            <p class="text-sm text-slate-500 dark:text-slate-300 mb-4">
+              <i class="fa-solid fa-map-pin mr-1"></i>台中市 · 自動化設備與精密機構設計
+            </p>
+            <ul class="mt-3 list-disc ms-5 space-y-2 text-base text-slate-700 dark:text-slate-200">
+              <li>負責自動化設備及精密機構的 3D/2D 設計與工程圖面釋出</li>
+              <li>進行機構分析、公差設計與 DFM/DFA 評估，優化設計可製造性</li>
+              <li>與加工廠、組裝現場密切配合，進行設計變更與問題排除</li>
+              <li>參與產品打樣、試產至量產導入的全過程管理</li>
+            </ul>
+            <div class="mt-4 p-3 rounded-lg bg-success/5 border-l-4 border-success">
+              <div class="font-semibold text-success mb-1 text-sm">✓ 核心貢獻：</div>
+              <ul class="text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
+                <li>• 完成多項治具與模組化設計，提高生產效率</li>
+                <li>• 通過設計優化降低生產成本，改善產品良率</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- Job 2 -->
+        <li class="ms-8 pb-8">
+          <span class="absolute -start-4 mt-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-lg">
+            <i class="fa-solid fa-chalkboard-user text-lg"></i>
+          </span>
+          <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-xl text-ink dark:text-slate-100">小學教師</h3>
+              <span class="text-sm font-medium px-3 py-1 rounded-full bg-accent/10 text-accent">
+                <i class="fa-solid fa-calendar mr-1"></i>2020/08 – 2022/07
+              </span>
+            </div>
+            <p class="text-base font-semibold text-accent mb-1">教育機構</p>
+            <p class="text-sm text-slate-500 dark:text-slate-300 mb-4">
+              <i class="fa-solid fa-map-pin mr-1"></i>金門 · 小學教育
+            </p>
+            <ul class="mt-3 list-disc ms-5 space-y-2 text-base text-slate-700 dark:text-slate-200">
+              <li>負責課程規劃與教學設計，運用多元教學策略提升學生學習成效</li>
+              <li>設計製作教學教具與實驗課程，培養學生動手實作與問題解決能力</li>
+              <li>組織班級活動與科學競賽，鼓勵學生探索與創新思維</li>
+              <li>與家長保持良好溝通，促進家校合作與學生全面發展</li>
+            </ul>
+            <div class="mt-4 p-3 rounded-lg bg-success/5 border-l-4 border-success">
+              <div class="font-semibold text-success mb-1 text-base">✓ 核心貢獻：</div>
+              <ul class="text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                <li>• 學生在科學競賽中多次獲獎，教學評分優秀</li>
+                <li>• 建立完整的科學教具庫，提升課堂教學質量</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold accent">
+        <i class="fa-solid fa-rocket text-brand mr-3"></i>代表專案
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <article class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover overflow-hidden relative">
+          <div class="absolute top-0 left-0 h-1 w-full bg-gradient-accent"></div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
+                <i class="fa-solid fa-chart-line text-success"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">產線效率提升專案</h3>
+            </div>
+            <span class="text-xs font-medium px-2 py-1 rounded-full bg-success/10 text-success">
+            <i class="fa-solid fa-calendar mr-1"></i>2025 ~
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-200 font-medium text-success">Mechanical Engineer</p>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            透過設備優化與流程改善，提升整體生產效率與降低營運成本。
+          </p>
+          <ul class="mt-3 list-disc ms-5 text-sm text-slate-700 dark:text-slate-200 space-y-1">
+            <li>分析現有生產瓶頸，進行設備改造與標準化</li>
+            <li>設計夾具改良方案，減少換線時間</li>
+            <li><strong>生產效率提升 25%，不良率下降 15%</strong></li>
+          </ul>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs">
+            <li class="px-3 py-1 rounded-full bg-success/10 text-success font-medium">
+              <i class="fa-solid fa-check mr-1"></i>Optimization
+            </li>
+            <li class="px-3 py-1 rounded-full bg-success/10 text-success font-medium">
+              <i class="fa-solid fa-check mr-1"></i>Cost Reduction
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover overflow-hidden relative">
+          <div class="absolute top-0 left-0 h-1 w-full bg-gradient"></div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-lg bg-brand/10 flex items-center justify-center">
+                <i class="fa-solid fa-microchip text-brand"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">自動化組裝設備開發</h3>
+            </div>
+            <span class="text-xs font-medium px-2 py-1 rounded-full bg-brand/10 text-brand">
+              <i class="fa-solid fa-calendar mr-1"></i>2024 ~ 2025
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-200 font-medium text-brand">Lead Mechanical Engineer</p>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            設計並開發客製化自動化組裝設備，整合視覺定位與多軸運動控制。
+          </p>
+          <ul class="mt-3 list-disc ms-5 text-sm text-slate-700 dark:text-slate-200 space-y-1">
+            <li>機構設計、控制系統整合與電氣配線規劃</li>
+            <li>與電子團隊合作，實現精密定位與同步控制</li>
+            <li><strong>設備準度達 ±0.1mm，產能提升 3 倍</strong></li>
+          </ul>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs">
+            <li class="px-3 py-1 rounded-full bg-brand/10 text-brand font-medium">
+              <i class="fa-solid fa-check mr-1"></i>System Integration
+            </li>
+            <li class="px-3 py-1 rounded-full bg-brand/10 text-brand font-medium">
+              <i class="fa-solid fa-check mr-1"></i>Automation
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover overflow-hidden relative">
+          <div class="absolute top-0 left-0 h-1 w-full bg-gradient"></div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-lg bg-brand/10 flex items-center justify-center">
+                <i class="fa-solid fa-boxes-stacked text-brand"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">模組平台標準化計畫</h3>
+            </div>
+            <span class="text-xs font-medium px-2 py-1 rounded-full bg-brand/10 text-brand">
+              <i class="fa-solid fa-calendar mr-1"></i>2024 ~ 2025
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-200 font-medium text-brand">Lead Mechanical Engineer</p>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            將常用直線運動模組與升降模組標準化，減少客製設計重工與開發時程。
+          </p>
+          <ul class="mt-3 list-disc ms-5 text-sm text-slate-700 dark:text-slate-200 space-y-1">
+            <li>模組架構定義、主要尺寸與行程範圍規劃</li>
+            <li>導軌與螺桿選型，鋁擠型材與板金結構設計</li>
+            <li><strong>設計工時縮短 30%，零件料號減少 20%</strong></li>
+          </ul>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs">
+            <li class="px-3 py-1 rounded-full bg-brand/10 text-brand font-medium">
+              <i class="fa-solid fa-check mr-1"></i>Modular Design
+            </li>
+            <li class="px-3 py-1 rounded-full bg-brand/10 text-brand font-medium">
+              <i class="fa-solid fa-check mr-1"></i>DFM/DFA
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover overflow-hidden relative">
+          <div class="absolute top-0 left-0 h-1 w-full bg-gradient-accent"></div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                <i class="fa-solid fa-wrench text-accent"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">治具壽命強化</h3>
+            </div>
+            <span class="text-xs font-medium px-2 py-1 rounded-full bg-accent/10 text-accent">
+              <i class="fa-solid fa-calendar mr-1"></i>2023 ~ 2024
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-200 font-medium text-accent">Mechanical Engineer</p>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            解決客戶反映治具壽命不足與定位精度衰退問題，提升產線穩定度。
+          </p>
+          <ul class="mt-3 list-disc ms-5 text-sm text-slate-700 dark:text-slate-200 space-y-1">
+            <li>分析磨耗與鬆脫原因，調整配合公差與材質</li>
+            <li>修改壓緊方式，由單點改為多點支撐</li>
+            <li><strong>治具壽命提高 1.8 倍，維修頻率降低 40%</strong></li>
+          </ul>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs">
+            <li class="px-3 py-1 rounded-full bg-accent/10 text-accent font-medium">
+              <i class="fa-solid fa-check mr-1"></i>Fixture Design
+            </li>
+            <li class="px-3 py-1 rounded-full bg-accent/10 text-accent font-medium">
+              <i class="fa-solid fa-check mr-1"></i>Reliability
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold accent">
+        <i class="fa-solid fa-toolbox text-brand mr-3"></i>技能與工具
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <h3 class="text-sm font-bold text-brand flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-cube"></i> 3D / 2D CAD
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-brand/10 text-brand border border-brand/20">
+              <i class="fa-solid fa-check mr-1 text-success"></i>SolidWorks
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              AutoCAD
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              Fusion 360
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <h3 class="text-sm font-bold text-accent flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-microchip"></i> 電子與控制系統
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              電路分析與設計
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              微控制器 (Arduino / STM32)
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              訊號處理
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <h3 class="text-sm font-bold text-success flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-factory"></i> 製造與材料
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              CNC / 板金 / 鋁擠 / 射出
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              金屬材料 / 工程塑膠
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              DFM / 可製造性設計
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <h3 class="text-sm font-bold text-warning flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-diagram-project"></i> 軟體與協作工具
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              Microsoft Office / MATLAB
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              Jira / 專案管理工具
+            </span>
+            <span class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+              版本控制與文件管理
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold accent">
+        <i class="fa-solid fa-graduation-cap text-brand mr-3"></i>學歷
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold text-lg text-ink dark:text-slate-100">國立金門大學</h3>
+              <p class="text-sm font-semibold text-brand mt-1">電子工程系 · 碩士</p>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-brand/10 text-brand">
+              <i class="fa-solid fa-calendar mr-1"></i>2019–2021
+            </span>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <p class="text-sm text-slate-700 dark:text-slate-200">
+              <strong>研究方向：</strong>電子系統設計與應用<br/>
+              <strong>相關課程：</strong>電路設計、訊號處理、控制系統、微處理器應用
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold text-lg text-ink dark:text-slate-100">國立金門大學</h3>
+              <p class="text-sm font-semibold text-accent mt-1">電子工程學系 · 學士</p>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-accent/10 text-accent">
+              <i class="fa-solid fa-calendar mr-1"></i>2015–2019
+            </span>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <p class="text-sm text-slate-700 dark:text-slate-200">
+              <strong>主修：</strong>電路設計、電子系統、數位邏輯、微控制器應用<br/>
+              <strong>特色：</strong>紮實的電子工程基礎與實驗設計能力
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certs" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold accent">
+        <i class="fa-solid fa-award text-brand mr-3"></i>證照與研習
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <div class="flex items-start gap-3">
+            <div class="h-10 w-10 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-certificate text-brand"></i>
+            </div>
+            <div class="flex-grow">
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">CSWA</h3>
+              <p class="text-xs text-brand font-semibold mt-1">Certified SolidWorks Associate</p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                國際認證，具備零件、組裝與工程圖設計能力。
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <div class="flex items-start gap-3">
+            <div class="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-certificate text-accent"></i>
+            </div>
+            <div class="flex-grow">
+              <h3 class="font-bold text-slate-900 dark:text-slate-100">機械製圖丙級技術士</h3>
+              <p class="text-xs text-accent font-semibold mt-1">Technical Certification</p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                熟悉工程製圖標準與公差標註規範。
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card p-6 shadow-soft card-hover">
+          <h3 class="text-sm font-bold flex items-center gap-2 mb-4 text-ink dark:text-slate-100">
+            <i class="fa-solid fa-language text-brand"></i> 語言能力
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+            <li class="flex items-center gap-2">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand"></span>
+              中文：母語
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand"></span>
+              英文：TOEIC 645
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Contact -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold accent">
+        <i class="fa-solid fa-phone text-brand mr-3"></i>聯絡
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card shadow-soft card-hover">
+          <div class="h-14 w-14 rounded-full bg-brand/10 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-envelope text-brand text-2xl"></i>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-300 font-medium mb-2">電子郵件</p>
+          <a class="font-semibold text-slate-900 dark:text-slate-100 hover:text-brand transition-colors break-all" href="mailto:knox.me.design@example.com">
+            knox.me.design@example.com
+          </a>
+        </div>
+
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card shadow-soft card-hover">
+          <div class="h-14 w-14 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-phone text-accent text-2xl"></i>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-300 font-medium mb-2">電話</p>
+          <a class="font-semibold text-slate-900 dark:text-slate-100 hover:text-brand transition-colors" href="tel:+8869xxxxxxxx">
+            +886-9xx-xxx-xxx
+          </a>
+        </div>
+
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-card shadow-soft card-hover">
+          <div class="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-location-dot text-success text-2xl"></i>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-300 font-medium mb-2">地址</p>
+          <span class="font-semibold text-slate-900 dark:text-slate-100">
+            台灣 · 台中市
+          </span>
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-300 mt-8">
+        © <span id="year"></span> Knox Liao · All rights reserved · Made with Tailwind CSS &amp; Font Awesome
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+      <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-500 dark:text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs">
+          <i class="fa-solid fa-code mr-1"></i>Built with Tailwind CSS, Font Awesome &amp; SheCodes Design
+        </span>
+        <div class="flex items-center gap-4">
+          <a href="mailto:ethan.me.design@example.com" class="hover:text-brand transition-colors duration-200" title="Email">
+            <i class="fa-solid fa-envelope text-lg"></i>
+          </a>
+          <a href="tel:+8869xxxxxxxx" class="hover:text-brand transition-colors duration-200" title="Phone">
+            <i class="fa-solid fa-phone text-lg"></i>
+          </a>
+          <a href="#about" class="hover:text-brand transition-colors duration-200" title="Back to top">
+            <i class="fa-solid fa-arrow-up text-lg"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme persistence
+      const root = document.documentElement;
+      const STORAGE_KEY = "cv-theme";
+      function applyTheme(mode){ mode === "dark" ? root.classList.add("dark") : root.classList.remove("dark"); }
+      const saved = localStorage.getItem(STORAGE_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      applyTheme(saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.classList.contains("dark") ? "light" : "dark";
+        applyTheme(next); localStorage.setItem(STORAGE_KEY, next);
+      });
+
+      // Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
